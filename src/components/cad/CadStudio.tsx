@@ -206,10 +206,24 @@ export function CadStudio({
       }));
       toast.success("Ridge line set");
     } else if (draw === "room-ridge" && metres.length === 2 && ridgeRoomId) {
+      const oc = centroid(
+        outlineN.map((p) => ({
+          x: (p.u - 0.5) * siteWidthM,
+          z: (p.v - 0.5) * (siteWidthM / aspect),
+        })),
+      );
       setModel((m) => ({
         ...m,
         storeys: m.storeys.map((s) =>
-          s.id === ridgeRoomId ? { ...s, ridgeLine: { a: metres[0], b: metres[1] } } : s,
+          s.id === ridgeRoomId
+            ? {
+                ...s,
+                ridgeLine: {
+                  a: { x: metres[0].x - oc.x, z: metres[0].z - oc.z },
+                  b: { x: metres[1].x - oc.x, z: metres[1].z - oc.z },
+                },
+              }
+            : s,
         ),
       }));
       toast.success("Room ridge line set");

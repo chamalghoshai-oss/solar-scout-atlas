@@ -458,7 +458,18 @@ export function systemKw(count: number, watt: number) {
  * ------------------------------------------------------------------ */
 
 export type Caster =
-  | { kind: "obb"; cx: number; cz: number; w: number; d: number; minY: number; maxY: number; rotY: number }
+  | {
+      kind: "obb";
+      cx: number;
+      cz: number;
+      w: number;
+      d: number;
+      minY: number;
+      maxY: number;
+      rotY: number;
+      rotX?: number;
+      centerY?: number;
+    }
   | { kind: "cyl"; cx: number; cz: number; r: number; minY: number; maxY: number };
 
 /** Ray/OBB (vertical axis aligned, yaw-rotated) */
